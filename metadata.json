@@ -1,0 +1,8 @@
+{
+  "name": "TỐI TRƯA",
+  "description": "Nền tảng đặt cơm trưa văn phòng cao cấp, lên lịch ăn tuần thông minh và trải nghiệm ẩm thực chuẩn vị.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

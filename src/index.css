@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #FDF9F5;
+  --color-surface: #FFFDF9;
+  --color-soft-warm: #FFF6EB;
+  --color-hot-red: #6E1A14;
+  --color-hot-red-mid: #5A1410;
+  --color-hot-red-deep: #3E0C09;
+  --color-cta: #C84B24;
+  --color-cta-hover: #AD3E1B;
+  --color-gold: #F5B041;
+  --color-border-warm: #E3D5C8;
+  --color-ink: #241914;
+  --color-muted: #695951;
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --cream: #FDF9F5;
+  --surface: #FFFDF9;
+  --soft-warm: #FFF6EB;
+  --hot-red: #6E1A14;
+  --hot-red-deep: #3E0C09;
+  --cta: #C84B24;
+  --gold: #F5B041;
+  --border-warm: #E3D5C8;
+  --ink: #241914;
+  --muted: #695951;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: #FDF9F5;
+  color: #241914;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  position: relative;
+}
+
+/* Bright warm cream canvas without muddy darkening */
+.bg-stone-grain {
+  background-color: #FDF9F5;
+}
+
+.font-editorial {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.shadow-editorial {
+  box-shadow: 0 14px 34px -12px rgba(62, 12, 9, 0.08), 0 4px 12px -4px rgba(62, 12, 9, 0.05);
+}
+
+.shadow-editorial-lg {
+  box-shadow: 0 22px 48px -14px rgba(62, 12, 9, 0.16), 0 8px 20px -6px rgba(62, 12, 9, 0.09);
+}
+
+/* Subtle warm gold dot pattern for hot-red sections.
+   Combined explicitly with gradient classes so unlayered background-image
+   does not wipe out Tailwind v4's layered bg-gradient-* utilities. */
+.bg-culinary-dots {
+  background-image: radial-gradient(rgba(245, 176, 65, 0.14) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.bg-culinary-dots.bg-gradient-to-br {
+  background-color: #6E1A14;
+  background-image:
+    radial-gradient(rgba(245, 176, 65, 0.14) 1px, transparent 1px),
+    linear-gradient(135deg, #6E1A14 0%, #5A1410 50%, #3E0C09 100%);
+  background-size: 20px 20px, 100% 100%;
+}
+
+.bg-culinary-dots.bg-gradient-to-r {
+  background-color: #6E1A14;
+  background-image:
+    radial-gradient(rgba(245, 176, 65, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, #6E1A14 0%, #5A1410 50%, #3E0C09 100%);
+  background-size: 20px 20px, 100% 100%;
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #D5C3B3;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #6E1A14;
+}
+
+@keyframes toastPop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+.toast-animate {
+  animation: toastPop 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
